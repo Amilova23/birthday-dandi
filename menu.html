@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Dandi</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      background:linear-gradient(180deg,#fff7f8,#f7f3ed);
+      color:#4f4338;
+      overflow-x:hidden;
+    }
+    .bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+    }
+    .sparkle{
+      position:absolute;
+      color:#d7b4be;
+      font-size:20px;
+      opacity:.25;
+      animation:twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle{
+      0%,100%{opacity:.15;transform:scale(1)}
+      50%{opacity:.4;transform:scale(1.2)}
+    }
+    .wrap{
+      max-width:900px;
+      margin:auto;
+      padding:24px;
+      position:relative;
+      z-index:1;
+    }
+    .hero,.menu-card{
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(10px);
+      border-radius:24px;
+      box-shadow:0 8px 24px rgba(0,0,0,.06);
+    }
+    .hero{
+      text-align:center;
+      padding:50px 24px;
+      margin-top:20px;
+    }
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#fff;
+      color:#947b85;
+      font-size:13px;
+      border:1px solid #ecdde1;
+      margin-bottom:16px;
+    }
+    .hero h1{
+      margin:0 0 12px;
+      font-size:48px;
+      color:#5b4a3f;
+    }
+    .hero p{
+      margin:0;
+      color:#8b7769;
+      line-height:1.8;
+    }
+    .menu-card{
+      margin-top:20px;
+      padding:24px;
+    }
+    .menu-card h2{
+      margin-top:0;
+      color:#5b4a3f;
+    }
+    .bar-list{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      margin-top:18px;
+    }
+    .bar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      text-decoration:none;
+      color:#4f4338;
+      background:linear-gradient(90deg,#fff,#fff7f9);
+      border:1px solid #ead8dd;
+      border-radius:18px;
+      padding:18px 20px;
+      box-shadow:0 6px 14px rgba(0,0,0,.04);
+      transition:.2s;
+    }
+    .bar:hover{
+      transform:translateY(-2px) scale(1.01);
+    }
+    .left{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .icon{
+      width:48px;
+      height:48px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#fff;
+      border:1px solid #ecdde1;
+      font-size:22px;
+    }
+    .title{
+      font-weight:bold;
+      font-size:18px;
+      margin-bottom:4px;
+    }
+    .desc{
+      font-size:13px;
+      color:#8b7769;
+    }
+    .arrow{
+      font-size:20px;
+      color:#ba8d99;
+    }
+    @media(max-width:700px){
+      .hero h1{font-size:38px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">🎂 a little birthday gift</div>
+      <h1>Happy Birthday,<br>Dandi 🤍</h1>
+      <p>
+        Aku bikin ini khusus buat kamu.<br>
+        Pilih yang kamu mau dulu ya, sayang.
+      </p>
+    </div>
+
+    <div class="menu-card">
+      <h2>Choose one ✨</h2>
+
+      <div class="bar-list">
+        <a class="bar" href="ucapan.html">
+          <div class="left">
+            <div class="icon">💌</div>
+            <div>
+              <div class="title">Ucapan</div>
+              <div class="desc">surat kecil dari aku buat kamu</div>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </a>
+
+        <a class="bar" href="lagu.html">
+          <div class="left">
+            <div class="icon">🎵</div>
+            <div>
+              <div class="title">Lagu</div>
+              <div class="desc">lagu yang aku pilih khusus buat kamu</div>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </a>
+
+        <a class="bar" href="vn.html">
+          <div class="left">
+            <div class="icon">🎤</div>
+            <div>
+              <div class="title">VN</div>
+              <div class="desc">satu pesan suara dari aku</div>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bg = document.getElementById("bg");
+    const items = ["✦","♡","✿","⋆"];
+    for(let i=0;i<24;i++){
+      const el = document.createElement("div");
+      el.className = "sparkle";
+      el.textContent = items[Math.floor(Math.random()*items.length)];
+      el.style.left = Math.random()*100 + "vw";
+      el.style.top = Math.random()*100 + "vh";
+      el.style.animationDelay = Math.random()*3 + "s";
+      el.style.fontSize = (14 + Math.random()*12) + "px";
+      bg.appendChild(el);
+    }
+  </script>
+</body>
+</html>

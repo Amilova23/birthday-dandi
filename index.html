@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enter the Code</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,sans-serif;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(180deg,#fff6f8,#f7f3ed);
+      overflow:hidden;
+    }
+    .bg{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+    }
+    .dot,.heart{
+      position:absolute;
+      opacity:.25;
+      animation:float 8s linear infinite;
+    }
+    .dot{
+      width:14px;height:14px;border-radius:50%;
+      background:#f2cbd3;
+    }
+    .heart{
+      font-size:18px;
+      color:#d9a6b2;
+    }
+    @keyframes float{
+      from{transform:translateY(20px)}
+      to{transform:translateY(-100vh)}
+    }
+    .box{
+      position:relative;
+      z-index:2;
+      background:rgba(255,255,255,.9);
+      backdrop-filter:blur(8px);
+      padding:30px;
+      border-radius:24px;
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+      text-align:center;
+      width:320px;
+      max-width:90%;
+    }
+    h2{color:#5b4a3f;margin-top:0}
+    input{
+      width:80%;
+      padding:12px;
+      border:1px solid #e0d4c9;
+      border-radius:14px;
+      text-align:center;
+      font-size:18px;
+      letter-spacing:4px;
+      outline:none;
+    }
+    button{
+      margin-top:14px;
+      padding:11px 24px;
+      border:none;
+      border-radius:999px;
+      background:#b58794;
+      color:#fff;
+      font-weight:bold;
+      cursor:pointer;
+    }
+    #error{
+      min-height:22px;
+      margin-top:12px;
+      color:#9b6170;
+      font-size:14px;
+    }
+    .mini{
+      margin-top:8px;
+      color:#9a8778;
+      font-size:13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+
+  <div class="box">
+    <h2>Enter the Code</h2>
+    <input id="code" type="password" placeholder="••••••">
+    <br>
+    <button onclick="unlockPage()">Unlock</button>
+    <div id="error"></div>
+    <div class="mini">a little surprise for dandi 🤍</div>
+  </div>
+
+  <script>
+    let tries = 0;
+
+    function unlockPage(){
+      const code = document.getElementById("code").value;
+      const error = document.getElementById("error");
+      const msg = [
+        "hayo ingat tanggal penting kamu",
+        "masa lupa sih",
+        "hari ini tanggal berapa sayangkuuuu"
+      ];
+
+      if(code === "210305"){
+        window.location.href = "menu.html";
+      } else {
+        error.textContent = msg[Math.min(tries, 2)];
+        tries++;
+      }
+    }
+
+    const bg = document.getElementById("bg");
+    for(let i=0;i<16;i++){
+      const el = document.createElement("div");
+      el.className = i % 2 === 0 ? "dot" : "heart";
+      el.textContent = i % 2 === 0 ? "" : "♡";
+      el.style.left = Math.random()*100 + "vw";
+      el.style.top = Math.random()*100 + "vh";
+      el.style.animationDuration = (6 + Math.random()*6) + "s";
+      el.style.animationDelay = (Math.random()*5) + "s";
+      bg.appendChild(el);
+    }
+  </script>
+</body>
+</html>
